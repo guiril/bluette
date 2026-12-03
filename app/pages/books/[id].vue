@@ -344,7 +344,7 @@ onBeforeUnmount(() => {
       v-if="notes.length > 0"
       type="button"
       :aria-label="isTitleScrolledPast ? '寫下筆記' : undefined"
-      class="fixed right-5 bottom-5 z-30 flex items-center text-text-on-inverse bg-button-primary-bg-rest shadow-[0_4px_12px_0_#1111111a] transition-[padding,border-radius] duration-200 cursor-pointer hover:bg-button-primary-bg-hover md:right-6 md:bottom-6 lg:right-[max(1.5rem,(100%_-_78rem)/2_+_1.5rem)] lg:bottom-8 lg:py-3.5 lg:pr-5 lg:pl-4 lg:rounded-lg"
+      class="fixed right-5 bottom-5 z-30 flex items-center text-text-on-inverse bg-button-primary-bg-rest shadow-[0_4px_12px_0_#1111111a] transition-[padding,border-radius] duration-200 cursor-pointer hover:bg-button-primary-bg-hover md:right-6 md:bottom-6 lg:right-[max(1.5rem,(100%-78rem)/2+1.5rem)] lg:bottom-8 lg:py-3.5 lg:pr-5 lg:pl-4 lg:rounded-lg"
       :class="
         isTitleScrolledPast
           ? 'px-3.5 py-3 rounded-3xl md:p-4 md:rounded-[1.75rem]'
