@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router';
 
-type ButtonSize = 'md' | 'lg';
+type ButtonSize = 'sm' | 'md' | 'lg';
 
 const sizeClasses: Record<ButtonSize, string> = {
-  md: 'h-10 px-4 text-ui-label max-sm:text-ui-label-lg',
-  lg: 'h-12 px-4 text-body-md',
+  sm: 'h-9 px-3.5 text-body-sm rounded-sm',
+  md: 'h-10 px-4 text-ui-label max-sm:text-ui-label-lg rounded-md',
+  lg: 'h-12 px-4 text-body-md rounded-md',
 };
 
 const {
@@ -27,7 +28,7 @@ const {
   <NuxtLink
     v-if="to"
     :to="to"
-    class="flex items-center justify-center gap-2 font-sans text-text-on-inverse rounded-md bg-button-primary-bg-rest shadow-xs outline-none hover:bg-button-primary-bg-hover focus-visible:bg-button-primary-bg-active focus-visible:shadow-none"
+    class="flex items-center justify-center gap-2 font-sans text-text-on-inverse bg-button-primary-bg-rest shadow-xs outline-none hover:bg-button-primary-bg-hover focus-visible:bg-button-primary-bg-active focus-visible:shadow-none"
     :class="sizeClasses[size]"
   >
     <slot />
@@ -37,7 +38,7 @@ const {
     :type="type"
     :disabled="disabled || isLoading"
     :aria-busy="isLoading"
-    class="flex items-center justify-center gap-2 font-sans text-text-on-inverse rounded-md bg-button-primary-bg-rest shadow-xs outline-none cursor-pointer enabled:hover:bg-button-primary-bg-hover focus-visible:bg-button-primary-bg-active focus-visible:shadow-none"
+    class="flex items-center justify-center gap-2 font-sans text-text-on-inverse bg-button-primary-bg-rest shadow-xs outline-none cursor-pointer enabled:hover:bg-button-primary-bg-hover focus-visible:bg-button-primary-bg-active focus-visible:shadow-none"
     :class="[
       sizeClasses[size],
       isLoading

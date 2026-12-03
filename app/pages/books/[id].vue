@@ -35,6 +35,8 @@ if (error.value) {
 
 const notes = computed(() => userBook.value?.notes ?? []);
 
+const newNotePath = computed(() => `/notes/new?book=${route.params.id}`);
+
 const latestNoteDate = computed(() => {
   const latestNote = notes.value[0];
 
@@ -341,7 +343,10 @@ onBeforeUnmount(() => {
               >
                 打動你的句子、閃過的念頭，都值得寫下
               </p>
-              <BaseButton class="w-63 mt-5 md:mt-8 mx-auto md:w-75 lg:h-13">
+              <BaseButton
+                :to="newNotePath"
+                class="w-63 mt-5 md:mt-8 mx-auto md:w-75 lg:h-13"
+              >
                 <Icon name="bluette:pencil" class="size-5 lg:size-6" />
                 寫下第一則筆記
               </BaseButton>
@@ -350,9 +355,9 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
-    <button
+    <NuxtLink
       v-if="notes.length > 0"
-      type="button"
+      :to="newNotePath"
       :aria-label="isTitleScrolledPast ? '寫下筆記' : undefined"
       class="fixed right-5 bottom-5 z-30 flex items-center text-text-on-inverse bg-button-primary-bg-rest shadow-[0_4px_12px_0_#1111111a] transition-[padding,border-radius] duration-200 cursor-pointer hover:bg-button-primary-bg-hover md:right-6 md:bottom-6 lg:right-[max(1.5rem,(100%-78rem)/2+1.5rem)] lg:bottom-8 lg:py-3.5 lg:pr-5 lg:pl-4 lg:rounded-lg"
       :class="
@@ -378,7 +383,7 @@ onBeforeUnmount(() => {
           </span>
         </span>
       </span>
-    </button>
+    </NuxtLink>
     <BaseConfirmModal
       :open="isConfirmingRemove"
       title="從書庫移除這本書？"
