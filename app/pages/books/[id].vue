@@ -186,7 +186,9 @@ onBeforeUnmount(() => {
             >
               <Icon name="bluette:trash" class="size-5" />
             </button>
+            <!-- Hidden until book editing is built -->
             <button
+              v-if="false"
               type="button"
               aria-label="編輯書籍資料"
               class="flex w-11 pl-6 py-3 text-text-nav cursor-pointer md:w-12 md:pl-7 md:py-3.5"
@@ -238,7 +240,9 @@ onBeforeUnmount(() => {
             </p>
           </div>
           <div class="hidden lg:flex gap-3 pt-4">
+            <!-- Hidden until book editing is built -->
             <button
+              v-if="false"
               type="button"
               class="flex items-center gap-1 font-sans text-body-sm font-medium text-text-default underline underline-offset-2 cursor-pointer"
             >

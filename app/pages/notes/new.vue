@@ -165,7 +165,9 @@ onBeforeUnmount(() => {
         >
           書中摘句
         </button>
+        <!-- Hidden until the free-form note tab is built -->
         <button
+          v-if="false"
           type="button"
           role="tab"
           aria-selected="false"

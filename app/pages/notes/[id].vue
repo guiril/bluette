@@ -96,7 +96,9 @@ const handleConfirmDelete = async () => {
               >
                 <Icon name="bluette:trash" class="size-5" />
               </button>
+              <!-- Hidden until note editing is built -->
               <button
+                v-if="false"
                 type="button"
                 aria-label="編輯筆記"
                 class="flex w-11 pl-6 py-3 text-text-nav cursor-pointer md:w-12 md:pl-7 md:py-3.5"
