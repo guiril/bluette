@@ -102,6 +102,11 @@ const handleConfirmRemove = async () => {
 };
 
 onMounted(() => {
+  if (flashMessage.value) {
+    toastRef.value?.show(flashMessage.value);
+    flashMessage.value = null;
+  }
+
   if (!titleRef.value) return;
 
   titleObserver = new IntersectionObserver(
@@ -307,7 +312,12 @@ onBeforeUnmount(() => {
               class="flex flex-col gap-2 pb-30 md:gap-3"
             >
               <li v-for="{ note, number } in sortedNotes" :key="note.id">
-                <NoteCard :note="note" :number="number" />
+                <NuxtLink
+                  :to="`/notes/${note.id}`"
+                  class="block rounded-xl outline-offset-2 outline-button-focus focus-visible:outline-2"
+                >
+                  <NoteCard :note="note" :number="number" />
+                </NuxtLink>
               </li>
             </ul>
             <div
