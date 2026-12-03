@@ -73,10 +73,6 @@ const goBack = () => {
   navigateTo('/my-books', { replace: true });
 };
 
-const removeMessage = computed(
-  () => `《${userBook.value?.title}》的筆記不會刪除，會移到未分類。`,
-);
-
 const openRemoveConfirm = () => {
   isConfirmingRemove.value = true;
 };
@@ -390,14 +386,18 @@ onBeforeUnmount(() => {
     </NuxtLink>
     <BaseConfirmModal
       :open="isConfirmingRemove"
-      title="從書庫移除這本書？"
-      :message="removeMessage"
-      confirm-label="移除"
+      message="刪除後，這本書將從你的書庫中移除"
+      confirm-label="刪除書籍"
       variant="danger"
       :is-confirming="isRemoving"
       @confirm="handleConfirmRemove"
       @cancel="handleCancelRemove"
-    />
+    >
+      <template #title>
+        要刪除<span class="font-normal">《</span>{{ userBook?.title
+        }}<span class="font-normal">》嗎</span>？
+      </template>
+    </BaseConfirmModal>
     <BaseToast ref="toastRef" />
   </div>
 </template>

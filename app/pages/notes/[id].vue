@@ -169,9 +169,9 @@ const handleConfirmDelete = async () => {
     </div>
     <BaseConfirmModal
       :open="isConfirmingDelete"
-      title="刪除這則筆記？"
-      message="刪除後無法復原。"
-      confirm-label="刪除"
+      title="要刪除這則筆記嗎？"
+      message="刪除後，這則筆記將從本書的筆記列表中移除"
+      confirm-label="刪除筆記"
       variant="danger"
       :is-confirming="isDeleting"
       @confirm="handleConfirmDelete"
