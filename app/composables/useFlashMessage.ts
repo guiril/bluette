@@ -1,2 +1,9 @@
+export type ToastType = 'success' | 'neutral' | 'error';
+
+interface FlashMessage {
+  message: string;
+  type: ToastType;
+}
+
 export const useFlashMessage = () =>
-  useState<string | null>('flash-message', () => null);
+  useState<FlashMessage | null>('flash-message', () => null);

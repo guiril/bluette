@@ -89,11 +89,15 @@ const handleConfirmRemove = async () => {
   try {
     await $fetch(`/api/user-books/${route.params.id}`, { method: 'DELETE' });
 
-    flashMessage.value = '已從書庫移除';
+    flashMessage.value = {
+      message: `已刪除《${userBook.value?.title}》`,
+      type: 'neutral',
+    };
+
     await navigateTo('/my-books', { replace: true });
   } catch {
     isConfirmingRemove.value = false;
-    toastRef.value?.show('移除失敗，請稍後再試');
+    toastRef.value?.show('移除失敗，請稍後再試', 'error');
   } finally {
     isRemoving.value = false;
   }
@@ -101,7 +105,7 @@ const handleConfirmRemove = async () => {
 
 onMounted(() => {
   if (flashMessage.value) {
-    toastRef.value?.show(flashMessage.value);
+    toastRef.value?.show(flashMessage.value.message, flashMessage.value.type);
     flashMessage.value = null;
   }
 

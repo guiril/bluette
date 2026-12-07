@@ -61,12 +61,12 @@ const handleConfirmDelete = async () => {
   try {
     await $fetch(`/api/notes/${route.params.id}`, { method: 'DELETE' });
 
-    flashMessage.value = '已刪除筆記';
+    flashMessage.value = { message: '已刪除 1 則筆記', type: 'neutral' };
     isConfirmingDelete.value = false;
     goBack();
   } catch {
     isConfirmingDelete.value = false;
-    toastRef.value?.show('刪除失敗，請稍後再試');
+    toastRef.value?.show('刪除失敗，請稍後再試', 'error');
   } finally {
     isDeleting.value = false;
   }

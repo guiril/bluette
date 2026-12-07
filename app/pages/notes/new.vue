@@ -96,10 +96,10 @@ const handleSubmit = async () => {
       },
     });
 
-    flashMessage.value = '已新增筆記';
+    flashMessage.value = { message: '新增 1 則筆記', type: 'success' };
     goBack();
   } catch {
-    toastRef.value?.show('儲存失敗，請稍後再試');
+    toastRef.value?.show('儲存失敗，請稍後再試', 'error');
   } finally {
     isSaving.value = false;
   }

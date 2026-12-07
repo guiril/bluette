@@ -64,7 +64,7 @@ const handleNotesClose = async () => {
 };
 
 const handleNotesError = (message: string) => {
-  toastRef.value?.show(message);
+  toastRef.value?.show(message, 'error');
 };
 
 const handleBookRemoved = (userBookId: string) => {
@@ -72,12 +72,12 @@ const handleBookRemoved = (userBookId: string) => {
   userBooks.value = (userBooks.value ?? []).filter(
     (userBook) => userBook.id !== userBookId,
   );
-  toastRef.value?.show('已從書庫移除');
+  toastRef.value?.show('已從書庫移除', 'neutral');
 };
 
 const handleBookAdded = async (title: string) => {
   await refresh();
-  toastRef.value?.show(`成功新增《${title}》`);
+  toastRef.value?.show(`新增書籍《${title}》`);
 };
 
 const handleOpenBook = async (userBookId: string) => {
@@ -85,13 +85,13 @@ const handleOpenBook = async (userBookId: string) => {
 };
 
 const handleInfoError = (message: string) => {
-  toastRef.value?.show(message);
+  toastRef.value?.show(message, 'error');
 };
 
 onMounted(() => {
   if (!flashMessage.value) return;
 
-  toastRef.value?.show(flashMessage.value);
+  toastRef.value?.show(flashMessage.value.message, flashMessage.value.type);
   flashMessage.value = null;
 });
 </script>
