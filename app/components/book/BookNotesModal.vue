@@ -141,7 +141,7 @@ const handleConfirmDelete = async () => {
           <p
             class="text-[14px] max-sm:text-base leading-[1.55] wrap-break-word whitespace-pre-wrap"
           >
-            {{ note.excerpt ?? note.thought ?? note.content }}
+            {{ note.excerpt ?? note.thought }}
           </p>
           <time
             :datetime="note.created_at"

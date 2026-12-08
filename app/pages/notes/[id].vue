@@ -30,8 +30,6 @@ if (error.value) {
   });
 }
 
-const memoText = computed(() => note.value?.thought || note.value?.content);
-
 const goBack = () => {
   if (router.options.history.state.back) {
     router.back();
@@ -130,7 +128,7 @@ const handleConfirmDelete = async () => {
               v-else
               class="font-sans text-xl/relaxed whitespace-pre-line text-text-default"
             >
-              {{ memoText }}
+              {{ note.thought }}
             </p>
           </div>
           <div v-if="note.excerpt && note.thought" class="mt-10">

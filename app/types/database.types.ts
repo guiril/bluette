@@ -8,10 +8,6 @@
 // table needs a `Relationships` entry (even if empty) or it fails to
 // structurally match `GenericTable` and query types collapse to `never`.
 
-// `status` and the date columns are legacy and dropped when redesign is
-// merged into main.
-type UserBookStatus = 'reading' | 'finished';
-
 export interface Database {
   public: {
     Tables: {
@@ -24,9 +20,6 @@ export interface Database {
           author: string;
           cover_url: string | null;
           description: string | null;
-          status: UserBookStatus;
-          started_at: string | null;
-          finished_at: string | null;
           created_at: string;
           updated_at: string;
         };
@@ -38,9 +31,6 @@ export interface Database {
           author?: string;
           cover_url?: string | null;
           description?: string | null;
-          status?: UserBookStatus;
-          started_at?: string | null;
-          finished_at?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -52,9 +42,6 @@ export interface Database {
           author?: string;
           cover_url?: string | null;
           description?: string | null;
-          status?: UserBookStatus;
-          started_at?: string | null;
-          finished_at?: string | null;
           created_at?: string;
           updated_at?: string;
         };
@@ -65,7 +52,6 @@ export interface Database {
           id: string;
           user_id: string;
           user_book_id: string | null;
-          content: string | null;
           excerpt: string | null;
           page: number | null;
           thought: string | null;
@@ -76,7 +62,6 @@ export interface Database {
           id?: string;
           user_id?: string;
           user_book_id?: string | null;
-          content?: string | null;
           excerpt?: string | null;
           page?: number | null;
           thought?: string | null;
@@ -87,7 +72,6 @@ export interface Database {
           id?: string;
           user_id?: string;
           user_book_id?: string | null;
-          content?: string | null;
           excerpt?: string | null;
           page?: number | null;
           thought?: string | null;

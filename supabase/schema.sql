@@ -9,15 +9,9 @@ create table if not exists user_books (
   author text not null default '',
   cover_url text,
   description text,
-  status text not null default 'reading'
-    check (status in ('reading', 'finished')),
-  started_at date,
-  finished_at date,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (user_id, google_books_id),
-  constraint user_books_finished_after_started
-    check (finished_at >= started_at)
+  unique (user_id, google_books_id)
 );
 
 create table if not exists notes (
@@ -26,8 +20,6 @@ create table if not exists notes (
     references auth.users (id) on delete cascade,
   -- Null means the note is uncategorized. Deleting a book keeps its notes.
   user_book_id uuid references user_books (id) on delete set null,
-  -- Legacy single-field note, still written by older deployments.
-  content text,
   -- A note with an excerpt is a quote from the book; without one it's an
   -- inspiration, and `thought` holds its text.
   excerpt text,
@@ -36,7 +28,7 @@ create table if not exists notes (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint notes_has_text
-    check (excerpt is not null or thought is not null or content is not null),
+    check (excerpt is not null or thought is not null),
   constraint notes_page_needs_excerpt
     check (page is null or excerpt is not null)
 );

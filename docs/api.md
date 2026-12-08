@@ -33,8 +33,6 @@
 
 定義在 `app/types/database.ts`。
 
-書的 API 目前還會回傳 `status`、`started_at`、`finished_at` 三個舊欄位，前端不要使用，之後會從資料表刪除。
-
 ```ts
 interface BookDetails {
   google_books_id: string | null;
@@ -55,7 +53,6 @@ interface Note {
   id: string;
   user_id: string;
   user_book_id: string | null; // null 是未分類
-  content: string | null; // 舊欄位，只有舊筆記會有值
   excerpt: string | null; // 書中句子，有值就是摘要，沒有就是靈感
   page: number | null;
   thought: string | null;

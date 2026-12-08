@@ -7,7 +7,6 @@ const { note, number } = defineProps<{
 }>();
 
 const paddedNumber = computed(() => String(number).padStart(2, '0'));
-const memoText = computed(() => note.thought || note.content);
 </script>
 
 <template>
@@ -51,7 +50,7 @@ const memoText = computed(() => note.thought || note.content);
         v-else
         class="line-clamp-2 font-sans text-lg/normal text-text-default md:text-xl/normal"
       >
-        {{ memoText }}
+        {{ note.thought }}
       </p>
     </div>
     <div
