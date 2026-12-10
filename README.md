@@ -31,7 +31,7 @@ Live site: [bluette.vercel.app](https://bluette.vercel.app)（持續開發中）
 
 ## 設計協作
 
-初版介面是用 Claude Code 輔助做出來的，之後由設計師 Evan Lan 重新設計 UI 與使用者流程，並在實作前共同確認初版的功能範圍。
+初版介面是用 Claude Code 輔助做出來的，之後由設計師 Lan 重新設計 UI 與使用者流程，並在實作前共同確認初版的功能範圍。
 
 ## Tech Stack
 
