@@ -2,8 +2,6 @@
 
 一個記錄閱讀筆記的個人書庫網站。把讀過的書收進自己的書庫，為每本書記下摘錄、頁碼與想法。書籍資料透過 [Google Books API](https://developers.google.com/books) 搜尋帶入。
 
-Design by Lan
-
 ## Demo
 
 | Desktop                                                                              | Mobile                                                                              |
