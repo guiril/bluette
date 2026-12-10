@@ -4,14 +4,10 @@
   --color-ink: #1b1e2a;
   --color-ink-soft: #6b6b6b;
   --color-surface: #ffffff;
-  --color-bg: #fafafa;
   --color-line: #e5e5e5;
   --color-primary: #22456f;
   --color-primary-hover: #1a3355;
   --color-danger: #dc2626;
-  --color-danger-hover: #b91c1c;
-  --color-tag-bg: #eef0f2;
-  --color-tag-ink: #3a3d44;
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -19,21 +15,13 @@
   --color-text-primary: #1c1b19;
   --color-text-secondary: #635e56;
 
-  --color-surface-page: #f7f5f0;
   --color-surface-raised: #f0eadd;
 
   --color-border-subtle: #e2ddd3;
   --color-border-strong: #1c1b19;
   --color-border-cover: #1c1b1924;
 
-  --color-danger-text: #cc1c1c;
-
   --color-button-focus: #1c1b19;
-
-  --color-input-placeholder: #746e66;
-  --color-input-border: #8a847a;
-  --color-input-border-focus: #1c1b19;
-  --color-input-border-error: #e02424;
 
   --font-sans: 'Noto Sans TC', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Noto Serif TC', ui-serif, serif;
